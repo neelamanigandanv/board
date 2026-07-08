@@ -67,15 +67,15 @@ document.addEventListener('DOMContentLoaded', () => {
     toastMessage.textContent = message;
 
     // Trigger Toast Animation
-    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none', 'animate-slide-up');
+    toast.classList.remove('-translate-y-20', 'opacity-0', 'pointer-events-none', 'animate-slide-down');
     // Force browser reflow to restart animation
     void toast.offsetWidth;
-    toast.classList.add('animate-slide-up');
+    toast.classList.add('animate-slide-down');
 
     // Auto dismiss after 4 seconds
     toastTimeout = setTimeout(() => {
-      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-      toast.classList.remove('animate-slide-up');
+      toast.classList.add('-translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('animate-slide-down');
     }, 4000);
   };
 
@@ -133,15 +133,49 @@ document.addEventListener('DOMContentLoaded', () => {
       // Demo sign-in validation
       // Accept demo account neelamanigandanv2005@gmail.com / dynamic password
       const storedPassword = localStorage.getItem('demoPassword') || 'mani10092005';
+      const regEmail = localStorage.getItem('regEmail');
+      const regPassword = localStorage.getItem('regPassword');
+      const regFirstName = localStorage.getItem('regFirstName') || 'User';
+
       if (emailVal === 'neelamanigandanv2005@gmail.com' && passwordVal === storedPassword) {
         showToast('success', 'Sign In Successful', 'Redirecting to your dashboard...');
         setTimeout(() => {
           window.location.href = 'welcome.html';
         }, 1000);
+      } else if (regEmail && emailVal === regEmail && passwordVal === regPassword) {
+        showToast('success', 'Sign In Successful', `Welcome back, ${regFirstName}! Redirecting...`);
+        setTimeout(() => {
+          window.location.href = 'welcome.html';
+        }, 1000);
       } else {
-        showToast('error', 'Sign In Failed', `Invalid credentials. Hint: use neelamanigandanv2005@gmail.com / ${storedPassword}`);
+        const hintMsg = regEmail ? `use ${regEmail} or neelamanigandanv2005@gmail.com` : `use neelamanigandanv2005@gmail.com / ${storedPassword}`;
+        showToast('error', 'Sign In Failed', `Invalid credentials. Hint: ${hintMsg}`);
       }
     }, 1500);
+  });
+
+  // Forgot Password Validation Handler
+  forgotPasswordLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const emailVal = emailInput.value.trim();
+
+    if (!emailVal) {
+      emailError.textContent = 'Please enter your email address to reset your password.';
+      emailError.classList.remove('hidden');
+      emailInput.classList.add('border-red-500');
+      emailInput.focus();
+    } else if (!validateEmail(emailVal)) {
+      emailError.textContent = 'Please enter a valid email address.';
+      emailError.classList.remove('hidden');
+      emailInput.classList.add('border-red-500');
+      emailInput.focus();
+    } else {
+      // Save email in localStorage
+      localStorage.setItem('resetEmail', emailVal);
+      window.location.href = 'reset-password.html';
+    }
   });
 
 });

@@ -26,27 +26,10 @@
     }
   </script>
 </head>
-<body class="bg-gradient-to-br from-[#1E40AF] via-[#3B82F6] to-[#60A5FA] min-h-screen flex items-center justify-center relative overflow-hidden p-4">
-
-  <!-- Background Decorative Concentric Circles -->
-  <div class="bg-circle-1 animate-pulse-subtle"></div>
-  <div class="bg-circle-2"></div>
-  <div class="bg-circle-3 animate-pulse-subtle"></div>
-
-  <!-- Background Decorative Shapes -->
-  <div class="absolute bottom-10 left-10 text-white/10 text-6xl pointer-events-none select-none font-bold animate-float-reverse">
-    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 20 C15 5, 15 35, 30 20 C45 5, 45 35, 60 20 C75 5, 75 35, 90 20 C105 5, 105 35, 120 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-      <path d="M0 30 C15 15, 15 45, 30 30 C45 15, 45 45, 60 30 C75 15, 75 45, 90 30 C105 15, 105 45, 120 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-    </svg>
-  </div>
-  
-  <div class="absolute top-10 right-10 text-white/5 text-8xl pointer-events-none select-none animate-float">
-    ●
-  </div>
+<body class="min-h-screen flex items-center justify-center relative overflow-y-auto overflow-x-hidden">
 
   <!-- Main Login Card Container -->
-  <div class="bg-white rounded-3xl shadow-2xl flex flex-col md:flex-row max-w-md md:max-w-4xl w-full overflow-hidden min-h-[580px] relative z-10 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(30,64,175,0.3)]">
+  <div class="bg-white flex flex-col md:flex-row w-full min-h-screen relative z-10">
     
     <!-- Left Column: Branding & Illustration (hidden on mobile, shown on desktop) -->
     <div class="hidden md:flex md:w-1/2 bg-gradient-to-br from-[#4F46E5] to-[#3B82F6] p-8 md:p-12 flex-col justify-between relative overflow-hidden select-none">
@@ -177,8 +160,8 @@
 
           <!-- Action Links & Submit -->
           <div class="flex items-center justify-between pt-4">
-            <a href="reset-password.html" id="forgotPassword" class="text-sm font-semibold text-blue-500 hover:text-blue-600 transition-colors">Forget Password?</a>
-            <button type="submit" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-full shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2 min-w-[130px]">
+            <a href="#" id="forgotPassword" class="text-sm font-semibold text-blue-500 hover:text-blue-600 transition-colors">Forget Password?</a>
+            <button type="submit" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-md shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2 min-w-[130px]">
               <span id="btnText">Sign In</span>
               <svg id="btnSpinner" class="animate-spin h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -191,14 +174,14 @@
 
       <!-- Footer/Sign Up Option -->
       <div class="text-center text-xs text-gray-400 mt-8 z-10">
-        Don't have an account? <a href="#" class="text-blue-500 font-semibold hover:underline">Register here</a>
+        Don't have an account? <a href="register.html" class="text-blue-500 font-semibold hover:underline">Register here</a>
       </div>
 
     </div>
   </div>
 
   <!-- Notification Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+  <div id="toast" class="fixed top-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 transform -translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
     <div id="toastIconContainer" class="p-1.5 rounded-lg text-white">
       <!-- Icon inserted dynamically -->
     </div>
